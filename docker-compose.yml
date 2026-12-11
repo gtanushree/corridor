@@ -1,0 +1,6 @@
+# Local Redis for the trip and forecast cache. The apps run natively (make backend / make frontend) for fast reloads.
+services:
+  redis:
+    image: redis:7.4-alpine
+    ports: ["6379:6379"]
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
